@@ -1,0 +1,24 @@
+# Install condacolab and RDKit
+!pip install -q condacolab
+!pip install rdkit
+import condacolab
+condacolab.install()  # After running, restart runtime as prompted
+
+# After runtime restart, continue to Step 2from rdkit import Chem
+from rdkit.Chem import AllChem
+
+# ----------------------------
+# SMILES strings for molecules
+# Replace these with exact SMILES if needed
+fidaxomicin_smi = "CC1=C(C(=O)OC(C)C)C(=C(C(=O)O[C@@H]2C[C@H](O[C@H]3C[C@H](O[C@H]4C[C@H](O[C@H]5C[C@H](OC(=O)C6=CC(=C(C=C6OC)Cl)OC)[C@H](O)[C@@H](OC)[C@@H]5OC)[C@H](O)[C@@H](OC)[C@@H]4OC)[C@H](O)[C@@H](OC)[C@@H]3OC)[C@H](O)[C@@H](OC)[C@@H]2OC)C7=CC(=C(C=C7OC)Cl)OC)C(=O)O[C@@H]8C[C@H](O[C@H]9C[C@H](O[C@H]%10C[C@H](OC(=O)C%11=CC(=C(C=C%11OC)Cl)OC)[C@H](O)[C@@H](OC)[C@@H]%10OC)[C@H](O)[C@@H](OC)[C@@H]9OC)[C@H](O)[C@@H](OC)[C@@H]8OC"
+erythromycin_smi = "CC[C@H]1[C@@H]([C@H]([C@@H]([C@H](C(=O)O1)O)O)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)C)O)O)O)O[C@@H]3C[C@H]([C@@H]([C@H]([C@@H]([C@H](C3=O)O)O)O)O)O"
+
+# ----------------------------
+# Function to calculate molecular volume
+def calc_molecular_volume(smiles):
+    mol = Chem.MolFromSmiles(smiles)
+    mol = Chem.AddHs(mol)                 # Add hydrogens
+    AllChem.EmbedMolecule(mol)            # Generate 3D coordinates
+    AllChem.UFFOptimizeMolecule(mol)      # Optimize geometry
+    vol = AllChem.ComputeMolVolume(mol)
+    return vol
